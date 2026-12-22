@@ -1,0 +1,100 @@
+{
+  "name": "@icons-d2/angular",
+  "version": "0.1.0",
+  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons for Angular: one standalone <solar-icon> component and tree-shakeable icon data. 14,200+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam.",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godwin159/icons-d2.git",
+    "directory": "packages/angular"
+  },
+  "homepage": "https://github.com/godwin159/icons-d2/tree/main/packages/angular#readme",
+  "bugs": {
+    "url": "https://github.com/godwin159/icons-d2/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    },
+    "./pixelarticons": {
+      "types": "./dist/pixelarticons/index.d.ts",
+      "default": "./dist/pixelarticons/index.js"
+    },
+    "./pixelarticons/icons/*": {
+      "types": "./dist/pixelarticons/icons/*.d.ts",
+      "default": "./dist/pixelarticons/icons/*.js"
+    },
+    "./pixelarticons/manifest.json": "./dist/pixelarticons/manifest.json",
+    "./sticker": {
+      "types": "./dist/sticker/index.d.ts",
+      "default": "./dist/sticker/index.js"
+    },
+    "./sticker/icons/*": {
+      "types": "./dist/sticker/icons/*.d.ts",
+      "default": "./dist/sticker/icons/*.js"
+    },
+    "./sticker/manifest.json": "./dist/sticker/manifest.json",
+    "./vadivam": {
+      "types": "./dist/vadivam/index.d.ts",
+      "default": "./dist/vadivam/index.js"
+    },
+    "./vadivam/icons/*": {
+      "types": "./dist/vadivam/icons/*.d.ts",
+      "default": "./dist/vadivam/icons/*.js"
+    },
+    "./vadivam/manifest.json": "./dist/vadivam/manifest.json",
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-ICONS.md",
+    "README.md"
+  ],
+  "keywords": [
+    "icons",
+    "solar",
+    "pixelarticons",
+    "pixel-art",
+    "vadivam",
+    "withicons",
+    "multicolor",
+    "angular",
+    "svg",
+    "iconify",
+    "tree-shaking"
+  ],
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json",
+    "typecheck": "ngc -p tsconfig.lib.json --noEmit",
+    "test": "node test/ssr.mjs && ngc -p test/consumer/tsconfig.json"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=17.1.0"
+  },
+  "devDependencies": {
+    "@angular/common": "^22.2.5",
+    "@angular/compiler": "^22.2.5",
+    "@angular/compiler-cli": "^22.2.5",
+    "@angular/core": "^22.2.5",
+    "@angular/platform-browser": "^22.2.5",
+    "@angular/platform-server": "^22.2.5",
+    "ng-packagr": "^22.2.6",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1",
+    "typescript": "~6.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,75 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Generated from @iconify-json/solar by scripts/generate-icons.mjs (npm packages build these on publish).
+# Swift, Flutter and Android sources are generated too, but committed: SwiftPM, pub and Gradle consume them from git.
+packages/icons/dist
+packages/*/dist
+packages/svg/svg
+packages/svg/sprite
+packages/svg/manifest.json
+packages/svg/pixelarticons
+packages/svg/sticker
+packages/svg/vadivam
+
+# SwiftPM (root Package.swift points at packages/swift)
+.build
+.swiftpm
+Package.resolved
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.sw?
+
+# Svelte packaging cache
+.svelte-kit
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+local.properties
+.npmrc
+.claude/settings.local.json
+
+# Premium: never commit. This repo is free-only (icons, animated icons, licences, docs); see CLAUDE.md.
+# The website, UI components, style guides, fonts, the logo and Pro items live in a private repo outside this one.
+/apps/
+/site/
+**/components/ui/
+**/components/d2/
+**/d2/ui/
+**/styles/
+**/fonts/
+*.woff
+*.woff2
+*.ttf
+*.otf
+*.eot
+**/Logo.*
+**/logo.*
+**/*-pro-*
+**/skeleton-*
+**/style-guide*/
+**/styleguide*/
+**/tokens/
+*.tokens.json
+scripts/sync-d2-tokens.mjs
+scripts/check-search-terms.mjs
+scripts/targets/site.mjs

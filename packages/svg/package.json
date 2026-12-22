@@ -1,0 +1,29 @@
+{
+  "name": "@icons-d2/svg",
+  "version": "0.1.0",
+  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as plain SVG files and per-style sprites.",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godwin159/icons-d2.git",
+    "directory": "packages/svg"
+  },
+  "homepage": "https://github.com/godwin159/icons-d2/tree/main/packages/svg#readme",
+  "bugs": {
+    "url": "https://github.com/godwin159/icons-d2/issues"
+  },
+  "files": [
+    "svg",
+    "sprite",
+    "manifest.json",
+    "pixelarticons",
+    "sticker",
+    "vadivam",
+    "LICENSE",
+    "LICENSE-ICONS.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

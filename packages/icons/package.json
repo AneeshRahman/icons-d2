@@ -1,0 +1,97 @@
+{
+  "name": "@icons-d2/react",
+  "version": "0.1.0",
+  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as tree-shakeable, typed React components. 14,200+ icons.",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godwin159/icons-d2.git",
+    "directory": "packages/icons"
+  },
+  "homepage": "https://github.com/godwin159/icons-d2/tree/main/packages/icons#readme",
+  "bugs": {
+    "url": "https://github.com/godwin159/icons-d2/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js"
+    },
+    "./pixelarticons": {
+      "types": "./dist/pixelarticons/index.d.ts",
+      "import": "./dist/pixelarticons/index.js"
+    },
+    "./pixelarticons/icons/*": {
+      "types": "./dist/pixelarticons/icons/*.d.ts",
+      "import": "./dist/pixelarticons/icons/*.js"
+    },
+    "./pixelarticons/manifest.json": "./dist/pixelarticons/manifest.json",
+    "./sticker": {
+      "types": "./dist/sticker/index.d.ts",
+      "import": "./dist/sticker/index.js"
+    },
+    "./sticker/icons/*": {
+      "types": "./dist/sticker/icons/*.d.ts",
+      "import": "./dist/sticker/icons/*.js"
+    },
+    "./sticker/manifest.json": "./dist/sticker/manifest.json",
+    "./vadivam": {
+      "types": "./dist/vadivam/index.d.ts",
+      "import": "./dist/vadivam/index.js"
+    },
+    "./vadivam/icons/*": {
+      "types": "./dist/vadivam/icons/*.d.ts",
+      "import": "./dist/vadivam/icons/*.js"
+    },
+    "./vadivam/manifest.json": "./dist/vadivam/manifest.json",
+    "./create-icon": {
+      "types": "./dist/create-icon.d.ts",
+      "import": "./dist/create-icon.js"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-ICONS.md",
+    "README.md"
+  ],
+  "keywords": [
+    "icons",
+    "solar",
+    "pixelarticons",
+    "pixel-art",
+    "vadivam",
+    "withicons",
+    "multicolor",
+    "react",
+    "svg",
+    "iconify",
+    "tree-shaking"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "typescript": "~7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

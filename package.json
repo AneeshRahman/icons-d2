@@ -1,0 +1,25 @@
+{
+  "name": "icons-d2-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "generate": "node scripts/generate-icons.mjs",
+    "build:icons": "pnpm generate && pnpm --filter \"./packages/*\" build",
+    "build": "pnpm build:icons",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "oxlint",
+    "check": "pnpm build && pnpm typecheck && pnpm run lint",
+    "test:packages": "pnpm --filter @icons-d2/angular test"
+  },
+  "devDependencies": {
+    "@iconify-json/pixelarticons": "1.2.10",
+    "@iconify-json/solar": "1.2.14",
+    "@iconify-json/vadivam": "1.2.10",
+    "@iconify-json/withicons-sticker": "1.2.0",
+    "oxlint": "^1.90.0"
+  }
+}

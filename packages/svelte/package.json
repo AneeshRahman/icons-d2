@@ -1,0 +1,107 @@
+{
+  "name": "@icons-d2/svelte",
+  "version": "0.1.0",
+  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as typed Svelte 5 components with real SVG markup. 14,200+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam.",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godwin159/icons-d2.git",
+    "directory": "packages/svelte"
+  },
+  "homepage": "https://github.com/godwin159/icons-d2/tree/main/packages/svelte#readme",
+  "bugs": {
+    "url": "https://github.com/godwin159/icons-d2/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "svelte": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.svelte.d.ts",
+      "svelte": "./dist/icons/*.svelte",
+      "default": "./dist/icons/*.svelte"
+    },
+    "./pixelarticons": {
+      "types": "./dist/pixelarticons/index.d.ts",
+      "svelte": "./dist/pixelarticons/index.js",
+      "default": "./dist/pixelarticons/index.js"
+    },
+    "./pixelarticons/icons/*": {
+      "types": "./dist/pixelarticons/icons/*.svelte.d.ts",
+      "svelte": "./dist/pixelarticons/icons/*.svelte",
+      "default": "./dist/pixelarticons/icons/*.svelte"
+    },
+    "./pixelarticons/manifest.json": "./dist/pixelarticons/manifest.json",
+    "./sticker": {
+      "types": "./dist/sticker/index.d.ts",
+      "svelte": "./dist/sticker/index.js",
+      "default": "./dist/sticker/index.js"
+    },
+    "./sticker/icons/*": {
+      "types": "./dist/sticker/icons/*.svelte.d.ts",
+      "svelte": "./dist/sticker/icons/*.svelte",
+      "default": "./dist/sticker/icons/*.svelte"
+    },
+    "./sticker/manifest.json": "./dist/sticker/manifest.json",
+    "./vadivam": {
+      "types": "./dist/vadivam/index.d.ts",
+      "svelte": "./dist/vadivam/index.js",
+      "default": "./dist/vadivam/index.js"
+    },
+    "./vadivam/icons/*": {
+      "types": "./dist/vadivam/icons/*.svelte.d.ts",
+      "svelte": "./dist/vadivam/icons/*.svelte",
+      "default": "./dist/vadivam/icons/*.svelte"
+    },
+    "./vadivam/manifest.json": "./dist/vadivam/manifest.json",
+    "./icon-base": {
+      "types": "./dist/IconBase.svelte.d.ts",
+      "svelte": "./dist/IconBase.svelte",
+      "default": "./dist/IconBase.svelte"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-ICONS.md",
+    "README.md"
+  ],
+  "keywords": [
+    "icons",
+    "solar",
+    "pixelarticons",
+    "pixel-art",
+    "vadivam",
+    "withicons",
+    "multicolor",
+    "svelte",
+    "svelte5",
+    "svelte-components",
+    "svg",
+    "iconify"
+  ],
+  "scripts": {
+    "build": "svelte-package -i src -o dist --preserve-output",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+  },
+  "peerDependencies": {
+    "svelte": ">=5.20"
+  },
+  "devDependencies": {
+    "@sveltejs/package": "^3.0.2",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.8",
+    "typescript": "~6.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

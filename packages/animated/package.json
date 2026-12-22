@@ -1,0 +1,52 @@
+{
+  "name": "@icons-d2/animated",
+  "version": "0.1.0",
+  "description": "Micro-animations for Solar Linear icons (ring, beat, spin, draw check, menu to close…), played with the Web Animations API on any icons-d2 icon, or baked into standalone CSS-animated SVGs.",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godwin159/icons-d2.git",
+    "directory": "packages/animated"
+  },
+  "homepage": "https://github.com/godwin159/icons-d2/tree/main/packages/animated#readme",
+  "bugs": {
+    "url": "https://github.com/godwin159/icons-d2/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-ICONS.md",
+    "README.md"
+  ],
+  "keywords": [
+    "icons",
+    "solar",
+    "animated-icons",
+    "micro-interactions",
+    "web-animations",
+    "svg",
+    "animation"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

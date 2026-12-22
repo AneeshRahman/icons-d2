@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The namespace (com.iconsd2.solar, so R is com.iconsd2.solar.R) is set in build.gradle.kts. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />

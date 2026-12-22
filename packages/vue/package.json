@@ -1,0 +1,97 @@
+{
+  "name": "@icons-d2/vue",
+  "version": "0.1.0",
+  "description": "Solar, Pixelarticons, withicons Sticker and Vadivam icons as tree-shakeable, typed Vue 3 components. 14,200+ icons: Solar (7 styles) at the root, Pixelarticons (3 styles) at /pixelarticons, multicolor withicons Sticker at /sticker, Vadivam outlines at /vadivam.",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godwin159/icons-d2.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/godwin159/icons-d2/tree/main/packages/vue#readme",
+  "bugs": {
+    "url": "https://github.com/godwin159/icons-d2/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.js"
+    },
+    "./pixelarticons": {
+      "types": "./dist/pixelarticons/index.d.ts",
+      "import": "./dist/pixelarticons/index.js"
+    },
+    "./pixelarticons/icons/*": {
+      "types": "./dist/pixelarticons/icons/*.d.ts",
+      "import": "./dist/pixelarticons/icons/*.js"
+    },
+    "./pixelarticons/manifest.json": "./dist/pixelarticons/manifest.json",
+    "./sticker": {
+      "types": "./dist/sticker/index.d.ts",
+      "import": "./dist/sticker/index.js"
+    },
+    "./sticker/icons/*": {
+      "types": "./dist/sticker/icons/*.d.ts",
+      "import": "./dist/sticker/icons/*.js"
+    },
+    "./sticker/manifest.json": "./dist/sticker/manifest.json",
+    "./vadivam": {
+      "types": "./dist/vadivam/index.d.ts",
+      "import": "./dist/vadivam/index.js"
+    },
+    "./vadivam/icons/*": {
+      "types": "./dist/vadivam/icons/*.d.ts",
+      "import": "./dist/vadivam/icons/*.js"
+    },
+    "./vadivam/manifest.json": "./dist/vadivam/manifest.json",
+    "./create-icon": {
+      "types": "./dist/create-icon.d.ts",
+      "import": "./dist/create-icon.js"
+    },
+    "./manifest.json": "./dist/manifest.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-ICONS.md",
+    "README.md"
+  ],
+  "keywords": [
+    "icons",
+    "solar",
+    "pixelarticons",
+    "pixel-art",
+    "vadivam",
+    "withicons",
+    "multicolor",
+    "vue",
+    "vue3",
+    "svg",
+    "iconify",
+    "tree-shaking"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "vue": ">=3.5"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vue": "^3.5.45"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
