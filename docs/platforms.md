@@ -12,7 +12,7 @@ The same icons and names on every platform.
 | Angular | `@icons-d2/angular` | TS | Runtime prop |
 | SwiftUI | `SolarIcons` (Swift package) | Swift | Runtime prop |
 | Flutter | `icons_d2` (pub) | Dart | Runtime prop |
-| Android | `com.iconsd2:solar-icons` | Compose | Fixed (1.5) |
+| Android | `com.github.godwin159:icons-d2` | Compose | Fixed (1.5) |
 | HTML / SVG | `@icons-d2/svg` | HTML | Fixed (1.5) |
 | WordPress | Custom HTML block | Block | Fixed in the markup |
 
@@ -337,13 +337,21 @@ Built on flutter_svg; Flutter 3.27+.
 
 ### Install
 
-```kotlin
-// settings.gradle.kts (from a checkout until it's published)
-includeBuild("../icons-d2/packages/android")
+From [JitPack](https://jitpack.io/#godwin159/icons-d2), which builds it from this repo's git tags:
 
-// build.gradle.kts
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+
+// app/build.gradle.kts
 dependencies {
-    implementation("com.iconsd2:solar-icons:0.1.0")
+    implementation("com.github.godwin159:icons-d2:0.1.0")
 }
 ```
 

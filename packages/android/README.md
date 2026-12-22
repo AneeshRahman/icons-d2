@@ -1,7 +1,7 @@
 # Solar, Pixelarticons, withicons Sticker and Vadivam icons for Android
 
-> Group, artifact and namespace (`com.iconsd2:solar-icons`, `com.iconsd2.solar`) are placeholders until the project
-> picks its final name.
+> The resource namespace (`com.iconsd2.solar`) and the composite-build coordinates (`com.iconsd2:solar-icons`) are
+> placeholders until the project picks its final name.
 
 Icons as Android Vector Drawables, four sets in one module, each with its own resource prefix:
 
@@ -17,15 +17,25 @@ menus). No code, no dependencies; minSdk 21.
 
 ## Install
 
-From Maven, once published:
+From [JitPack](https://jitpack.io/#godwin159/icons-d2), which builds it from this repo's git tags:
 
 ```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+
+// app/build.gradle.kts
 dependencies {
-    implementation("com.iconsd2:solar-icons:0.1.0")
+    implementation("com.github.godwin159:icons-d2:0.1.0")
 }
 ```
 
-From a git checkout, as a composite build (no publishing needed):
+From a git checkout, as a composite build:
 
 ```kotlin
 // settings.gradle.kts

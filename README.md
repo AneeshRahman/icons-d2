@@ -24,7 +24,7 @@ subpath; Swift and Flutter ship one library per set, and Android uses a drawable
 | `packages/svg` — `@icons-d2/svg` | Plain SVG files and sprites | npm |
 | `packages/swift` — `SolarIcons`, `Pixelarticons`, `StickerIcons`, `VadivamIcons` | SwiftUI, UIKit, AppKit | SwiftPM (root `Package.swift`) |
 | `packages/flutter` — `icons_d2` | Flutter 3.27+ (flutter_svg) | pub / git |
-| `packages/android` — `com.iconsd2:solar-icons` | Android Vector Drawables, Compose and Views | Gradle |
+| `packages/android` — `com.github.godwin159:icons-d2` | Android Vector Drawables, Compose and Views | Gradle (JitPack) |
 | `packages/animated` — `@icons-d2/animated` | Micro-animations for Solar Linear icons (Web Animations API, or baked CSS keyframes) | npm |
 
 The docs are in [`docs/`](./docs/README.md): installation, per-platform usage, props, sizing and color, tree-shaking,
