@@ -1,0 +1,10 @@
+# JitPack builds the Android package (packages/android) from a git tag:
+#   repositories { maven("https://jitpack.io") }
+#   implementation("com.github.godwin159:icons-d2:<tag>")
+# The module ships no Gradle wrapper, so the build installs Gradle with SDKMAN first.
+jdk:
+  - openjdk17
+before_install:
+  - sdk install gradle 8.10.2
+install:
+  - cd packages/android && ~/.sdkman/candidates/gradle/8.10.2/bin/gradle publishToMavenLocal --no-daemon

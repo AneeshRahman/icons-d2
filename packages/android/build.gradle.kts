@@ -8,8 +8,9 @@ plugins {
     `maven-publish`
 }
 
-group = "com.iconsd2"
-version = "0.1.0"
+// JitPack sets GROUP and VERSION from the repository and tag; local and Maven builds use the defaults.
+group = System.getenv("GROUP") ?: "com.iconsd2"
+version = System.getenv("VERSION") ?: "0.1.0"
 
 android {
     namespace = "com.iconsd2.solar"
