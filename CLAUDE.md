@@ -4,7 +4,7 @@ This repo is public, or will be. It holds only what icons-d2 offers for free.
 
 ## Free: belongs here
 - The icon packages in `packages/`: react (`packages/icons`), react-native, vue, svelte, angular, svg, swift, flutter,
-  android, and the animated icons (`packages/animated`).
+  android, the animated icons (`packages/animated`), and the MCP server (`packages/mcp`).
 - The scripts that generate them: `scripts/generate-icons.mjs`, `scripts/lib/`, `scripts/targets/`.
 - The licences: `LICENSE`, `LICENSE-ICONS.md`, and the copies inside each package.
 - The docs: `README.md`, `docs/`, and each package's README.

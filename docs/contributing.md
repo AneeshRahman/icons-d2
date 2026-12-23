@@ -11,7 +11,8 @@ icons-d2/
 │  │  └─ src/create-icon.ts   the shared component factory (hand-written)
 │  ├─ react-native/, vue/, svelte/, angular/, svg/
 │  ├─ swift/, flutter/, android/
-│  └─ animated/               @icons-d2/animated
+│  ├─ animated/               @icons-d2/animated
+│  └─ mcp/                    @icons-d2/mcp, the MCP server (data/ is generated)
 ├─ scripts/
 │  ├─ generate-icons.mjs      Iconify JSON (all four sets) → package modules
 │  ├─ lib/                    icon set definitions (icon-sets.mjs) and shared helpers

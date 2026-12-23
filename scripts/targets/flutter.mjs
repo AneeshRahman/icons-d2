@@ -58,7 +58,7 @@ const DART_RESERVED = new Set(
 )
 
 /** Dart member for an icon: camelCase, with Flutter's trailing underscore for reserved words (`Icons.class_`). */
-const dartName = name => {
+export const dartName = name => {
   const member = camelName(name)
   return DART_RESERVED.has(member) ? `${member}_` : member
 }

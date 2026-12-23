@@ -13,6 +13,7 @@
 - [Sizing and color](sizing-and-color.md): the grid, pairing with text, stroke and color.
 - [Tree-shaking](tree-shaking.md): how the package keeps bundles small, and bundler notes.
 - [Animated icons](animated.md): micro-animations for Solar Linear icons with `@icons-d2/animated`.
+- [MCP server](mcp.md): let AI agents search the icons and write the code, with `@icons-d2/mcp`.
 
 ## Project
 

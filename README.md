@@ -26,13 +26,14 @@ subpath; Swift and Flutter ship one library per set, and Android uses a drawable
 | `packages/flutter` — `icons_d2` | Flutter 3.27+ (flutter_svg) | pub / git |
 | `packages/android` — `com.github.godwin159:icons-d2` | Android Vector Drawables, Compose and Views | Gradle (JitPack) |
 | `packages/animated` — `@icons-d2/animated` | Micro-animations for Solar Linear icons (Web Animations API, or baked CSS keyframes) | npm |
+| `packages/mcp` — `@icons-d2/mcp` | MCP server: AI agents search the icons and get SVG or platform code | npm |
 
 The docs are in [`docs/`](./docs/README.md): installation, per-platform usage, props, sizing and color, tree-shaking,
-animated icons, contributing and licensing.
+animated icons, the MCP server, contributing and licensing.
 
 ## What this repo contains
 
-This repo holds only what icons-d2 offers for free: the icon packages (static and animated), the scripts that generate
+This repo holds only what icons-d2 offers for free: the icon packages (static and animated), the MCP server, the scripts that generate
 them, their licences and their docs. Nothing else is part of it.
 
 ## Develop
@@ -49,7 +50,7 @@ pnpm check      # build + typecheck + lint
 | ------------------- | ---------------------------------------------------------------------------- |
 | `pnpm generate`     | Iconify JSON → every package (`node scripts/generate-icons.mjs vue` for one)  |
 | `pnpm build:icons`  | `generate` + build every npm package                                         |
-| `pnpm test:packages`| Angular server-render checks                                                 |
+| `pnpm test:packages`| Angular server-render checks and MCP server tool checks                      |
 | `pnpm build`        | Same as `build:icons`                                                        |
 | `pnpm typecheck`    | `tsc` in every workspace                                                     |
 | `pnpm run lint`     | oxlint                                                                       |
@@ -59,7 +60,7 @@ SwiftPM, pub and Gradle install them straight from git. Run `swift build` at the
 
 ## Publish to npm
 
-The npm packages are `@icons-d2/react`, `react-native`, `vue`, `svelte`, `angular`, `svg` and `animated`. Each has
+The npm packages are `@icons-d2/react`, `react-native`, `vue`, `svelte`, `angular`, `svg`, `animated` and `mcp`. Each has
 `publishConfig.access: public`.
 
 ```bash
