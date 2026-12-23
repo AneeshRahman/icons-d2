@@ -1,0 +1,65 @@
+{
+  "name": "@icons-d2/mcp",
+  "version": "0.1.0",
+  "description": "MCP server for icons-d2: lets AI agents search 14,000+ Solar, Pixelarticons, withicons Sticker and Vadivam icons and get SVG or ready-to-paste code for React, Vue, Svelte, Angular, SwiftUI, Flutter, Android and more.",
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/godwin159/icons-d2.git",
+    "directory": "packages/mcp"
+  },
+  "homepage": "https://github.com/godwin159/icons-d2/tree/main/packages/mcp#readme",
+  "bugs": {
+    "url": "https://github.com/godwin159/icons-d2/issues"
+  },
+  "type": "module",
+  "bin": {
+    "icons-d2-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "data",
+    "LICENSE",
+    "LICENSE-ICONS.md",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "icons",
+    "solar",
+    "pixelarticons",
+    "svg",
+    "ai",
+    "agent"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@icons-d2/animated": "workspace:^",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

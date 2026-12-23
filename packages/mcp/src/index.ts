@@ -1,0 +1,7 @@
+export { loadSets } from './data.js'
+export type { Icon, IconSet, License, Style } from './data.js'
+export { findIcon, search, scoreIcon } from './search.js'
+export type { Hit, SearchOptions } from './search.js'
+export { credit, PLATFORMS, snippet, svgMarkup } from './snippets.js'
+export type { Platform, RenderOptions, Snippet } from './snippets.js'
+export { createServer, VERSION } from './server.js'
