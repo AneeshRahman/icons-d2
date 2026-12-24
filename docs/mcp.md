@@ -33,7 +33,8 @@ Claude Desktop, Cursor and most other clients take the same JSON entry:
 
 - `list_icon_sets`: the sets, their styles, icon counts, categories and licences.
 - `search_icons`: `query`, plus optional `set`, `style`, `category` and `limit`. One row per shape, best match first,
-  with the icon name of each style.
+  with the icon name of each style. Whole-word name matches come first, then related words: "email" also finds `letter`
+  and `inbox`. It searches words, not what an icon looks like.
 - `get_icon`: `name`, plus optional `set`, `platform`, `size`, `color`, `strokeWidth` and `label`. Returns the install
   line, the usage code, the SVG, the shape's other styles, a note when `@icons-d2/animated` has a motion for it, and
   the licence credit.

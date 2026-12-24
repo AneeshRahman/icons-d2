@@ -1,5 +1,7 @@
 export { loadSets } from './data.js'
 export type { Icon, IconSet, License, Style } from './data.js'
+export { CONCEPTS } from './related.js'
+export type { Concept } from './related.js'
 export { findIcon, search, scoreIcon } from './search.js'
 export type { Hit, SearchOptions } from './search.js'
 export { credit, PLATFORMS, snippet, svgMarkup } from './snippets.js'
