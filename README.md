@@ -31,6 +31,34 @@ subpath; Swift and Flutter ship one library per set, and Android uses a drawable
 The docs are in [`docs/`](./docs/README.md): installation, per-platform usage, props, sizing and color, tree-shaking,
 animated icons, the MCP server, contributing and licensing.
 
+## Use with AI agents (MCP)
+
+`@icons-d2/mcp` lets an AI agent (Claude Code, Claude Desktop, Cursor, or any MCP client) search every icon and get
+it as SVG or as ready-to-paste code for your platform. It runs on your machine with the icon data bundled: no network,
+no account. Requires Node 20 or later.
+
+Claude Code:
+
+```bash
+claude mcp add icons-d2 -- npx -y @icons-d2/mcp
+```
+
+Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`) and most other clients:
+
+```json
+{
+  "mcpServers": {
+    "icons-d2": {
+      "command": "npx",
+      "args": ["-y", "@icons-d2/mcp"]
+    }
+  }
+}
+```
+
+Then ask things like "add a bell icon to the notifications button" or "give me the Solar trash icon in bold, 20px, as
+SwiftUI". Tools and options: [MCP server](./docs/mcp.md).
+
 ## What this repo contains
 
 This repo holds only what icons-d2 offers for free: the icon packages (static and animated), the MCP server, the scripts that generate
