@@ -48,6 +48,9 @@ Ask your agent things like:
 - "Give me the Solar trash icon in bold, 20px, as SwiftUI."
 - "Which icons-d2 icons have animations?"
 
+When a project mixes sets, the server tells the agent to give every stroked icon the same `strokeWidth` (Solar's default
+is 1.5, Vadivam's is 2).
+
 ## Icon sets and licences
 
 | Set | Styles | License |

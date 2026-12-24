@@ -50,6 +50,12 @@ Some options don't apply everywhere, and `get_icon` says so in `notes`:
 - Astro, Android and sprites keep each set's stroke width fixed.
 - Swift, Flutter and Android convert `#rrggbb` colors. Other color syntaxes are left out there.
 
+## Mixing sets
+
+Solar draws at a stroke width of 1.5, Vadivam and Sticker at 2. The server tells the agent to pass one `strokeWidth` for
+every stroked icon when a project mixes sets: the width the project already uses, or 1.5. It also asks the agent not to
+mix Pixelarticons or Sticker with other sets unless you ask. This is guidance, so check the result.
+
 ## Licence credit
 
 Solar is CC BY 4.0, so a project that ships Solar icons must credit 480 Design. `get_icon` returns the credit line

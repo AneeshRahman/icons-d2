@@ -18,6 +18,12 @@ const summary = (icon: Icon) => ({ name: icon.name, set: icon.set.id, base: icon
 
 const setIdsHelp = (sets: IconSet[]) => sets.map(s => `${s.id} (${s.label})`).join(', ')
 
+/** Sets draw at different widths (Solar 1.5, Vadivam and Sticker 2), which shows when their icons sit side by side. */
+const MIXING_RULE =
+  'When a project uses stroked icons from more than one set, pass the same strokeWidth to get_icon for all of them: the ' +
+  'width the project already uses, or 1.5 if it has none. astro, android and html-sprite keep each set\'s own width, so ' +
+  'use one set there. Don\'t mix Pixelarticons or Sticker with other sets unless the user asks.'
+
 export function createServer(sets: IconSet[] = loadSets()): McpServer {
   const server = new McpServer(
     { name: 'icons-d2', version: VERSION },
@@ -25,7 +31,8 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
       instructions:
         'icons-d2 icons: Solar (7 styles, the default), Pixelarticons, withicons Sticker and Vadivam. ' +
         'Find icons with search_icons, then call get_icon with the name and the platform the user codes for to get ' +
-        'ready-to-paste code. Solar is CC BY 4.0: tell the user to keep the credit line get_icon returns.',
+        'ready-to-paste code. Solar is CC BY 4.0: tell the user to keep the credit line get_icon returns. ' +
+        MIXING_RULE,
     },
   )
 
@@ -100,14 +107,15 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
       title: 'Get icon',
       description:
         'Returns one icon as SVG plus install and usage code for a platform, and the licence credit to keep. ' +
-        'Platforms: ' + PLATFORMS.join(', ') + '. Leave size, color and strokeWidth out for the defaults (24, currentColor, the set\'s stroke).',
+        'Platforms: ' + PLATFORMS.join(', ') + '. Leave size, color and strokeWidth out for the defaults (24, currentColor, the set\'s stroke). ' +
+        MIXING_RULE,
       inputSchema: z.object({
         name: z.string().describe('Icon name from search_icons, e.g. "bell-linear".'),
         set: z.string().optional().describe(`Set to look in when a name exists in several: ${setIdsHelp(sets)}. Default: the first set that has it, Solar first.`),
         platform: z.enum(PLATFORMS).optional().describe('Code to return. Default svg.'),
         size: z.number().positive().max(1024).optional().describe('Size in px (pt / dp on native). Default 24.'),
         color: z.string().max(64).optional().describe('Any CSS color; use #rrggbb for Swift, Flutter and Android. Default currentColor.'),
-        strokeWidth: z.number().positive().max(8).optional().describe('Stroked styles only. Default: the set\'s own width (Solar 1.5).'),
+        strokeWidth: z.number().positive().max(8).optional().describe('Stroked styles only. Default: the set\'s own width (Solar 1.5, Vadivam and Sticker 2). Use one value for every icon when mixing sets.'),
         label: z.string().max(200).optional().describe('Accessible name. Leave out for a decorative icon.'),
       }),
       annotations: READ_ONLY,
