@@ -91,6 +91,20 @@ test('search_icons ranks the exact shape first', async () => {
   assert.equal(home.data.results[0].icons[0], 'home-linear')
 })
 
+test('search_icons accepts a style by id or label, in any case', async () => {
+  const names = async (style, set) => (await call('search_icons', { query: 'bell', style, set })).data.results.flatMap(r => r.icons)
+  const linear = await names('linear')
+  assert.ok(linear.length > 0 && linear.every(n => n.endsWith('-linear')))
+  assert.deepEqual(await names('Linear'), linear)
+  assert.deepEqual(await names(' Bold Duotone '), await names('bold-duotone'))
+  const unknown = await call('search_icons', { query: 'bell', style: 'nope' })
+  assert.equal(unknown.isError, true)
+  assert.match(unknown.text, /Unknown style "nope".*bold-duotone.*regular/)
+  const wrongSet = await call('search_icons', { query: 'bell', style: 'linear', set: 'vadivam' })
+  assert.equal(wrongSet.isError, true)
+  assert.match(wrongSet.text, /Unknown style "linear" in vadivam\. Known: outline\./)
+})
+
 test('get_icon returns SVG with size, color and scaled stroke', async () => {
   const { data } = await call('get_icon', { name: 'bell-linear', size: 32, color: '#9875ff', strokeWidth: 3 })
   assert.match(data.code, /^<svg [^>]*width="32" height="32"[^>]*color="#9875ff"/)

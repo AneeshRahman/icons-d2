@@ -153,13 +153,22 @@ export function resolveSetId(sets: IconSet[], set: string): string | undefined {
   return sets.find(x => x.id === s || x.label.toLowerCase() === s || (x.subpath && x.subpath === s))?.id
 }
 
+/** Accepts a style id or its label, in any case: `bold-duotone` and `Bold Duotone` both mean `bold-duotone`. */
+export function resolveStyleId(sets: IconSet[], style: string): string | undefined {
+  const s = style.trim().toLowerCase()
+  return sets.flatMap(x => x.styles).find(x => x.id === s || x.label.toLowerCase() === s)?.id
+}
+
 export function search(sets: IconSet[], query: string, { set, style, category, limit = 20 }: SearchOptions = {}): { hits: Hit[]; total: number } {
   const hits: Hit[] = []
   const cat = category?.toLowerCase()
   const parsed = parseQuery(query)
-  for (const s of filterSets(sets, set)) {
+  const searched = filterSets(sets, set)
+  const styleId = style ? resolveStyleId(searched, style) : undefined
+  if (style && !styleId) return { hits, total: 0 }
+  for (const s of searched) {
     for (const icon of s.icons) {
-      if (style && icon.style !== style) continue
+      if (styleId && icon.style !== styleId) continue
       if (cat && icon.category.toLowerCase() !== cat) continue
       const score = scoreParsed(icon, parsed)
       if (score > 0) hits.push({ icon, score })

@@ -3,7 +3,7 @@ import { MOTIONS } from '@icons-d2/animated'
 import { McpServer } from '@modelcontextprotocol/server'
 import * as z from 'zod/v4'
 import { loadSets, type Icon, type IconSet } from './data.js'
-import { findIcon, resolveSetId, search } from './search.js'
+import { filterSets, findIcon, resolveSetId, resolveStyleId, search } from './search.js'
 import { credit, PLATFORMS, snippet, svgMarkup } from './snippets.js'
 
 export const VERSION = '0.1.0'
@@ -85,6 +85,11 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
     },
     async ({ query, set, style, category, limit }) => {
       if (set && !resolveSetId(sets, set)) return fail(`Unknown set "${set}". Known: ${setIdsHelp(sets)}.`)
+      const searched = filterSets(sets, set)
+      if (style && !resolveStyleId(searched, style)) {
+        const known = [...new Set(searched.flatMap(s => s.styles.map(st => st.id)))].join(', ')
+        return fail(`Unknown style "${style}"${set ? ` in ${set}` : ''}. Known: ${known}.`)
+      }
       // One row per shape: the 7 Solar styles of `home` are one result, not seven.
       const { hits } = search(sets, query, { set, style, category, limit: Number.POSITIVE_INFINITY })
       if (!hits.length) return text(`No icons match "${query}". Try a broader or different word, or drop the style/category filter.`)
