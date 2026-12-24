@@ -85,7 +85,18 @@ export function svgMarkup(icon: Icon, o: RenderOptions = {}): string {
 }
 
 const escapeAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-const jsString = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
+/** A JSX, Svelte or Astro attribute value. Quoted values have no backslash escapes, so special characters need an expression. */
+const jsxValue = (s: string) => (/["\\&{}\r\n]/.test(s) ? `{${JSON.stringify(s)}}` : `"${s}"`)
+/** Escapes the characters that would end or change the template literal around an Angular template. */
+const angularValue = (s: string) => escapeAttr(s).replace(/\\/g, '&#92;').replace(/`/g, '&#96;').replace(/\$/g, '&#36;')
+/** An Angular attribute. Angular interpolates `{{` even when written as entities, so that text is bound as a string instead. */
+const angularAttr = (name: string, s: string) =>
+  s.includes('{{') ? `[${name}]="${angularValue(quoted(s).replace(/\{/g, '\\u007b'))}"` : `${name}="${angularValue(s)}"`
+/** A single-quoted string literal, for Dart and Angular expressions. */
+const quoted = (s: string) => `'${s.replace(/[\\']/g, '\\$&').replace(/\n/g, '\\n').replace(/\r/g, '\\r')}'`
+/** Kotlin and Dart read `$name` in a string as interpolation. */
+const kotlinString = (s: string) => JSON.stringify(s).replace(/\$/g, '\\$')
+const dartString = (s: string) => quoted(s).replace(/\$/g, '\\$')
 
 export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): Snippet {
   const { set } = icon
@@ -100,9 +111,9 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
   // JSX-style props shared by React, React Native and Svelte.
   const jsxProps = [
     size !== undefined && `size={${size}}`,
-    color && `color=${JSON.stringify(color)}`,
+    color && `color=${jsxValue(color)}`,
     sw !== undefined && `strokeWidth={${sw}}`,
-    o.label && `title=${JSON.stringify(o.label)}`,
+    o.label && `title=${jsxValue(o.label)}`,
   ].filter(Boolean)
   const jsxTag = `<${[Name, ...jsxProps].join(' ')} />`
 
@@ -157,9 +168,9 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
       const attrs = [
         `[icon]="${Name}"`,
         size !== undefined && `[size]="${size}"`,
-        color && `color="${escapeAttr(color)}"`,
+        color && angularAttr('color', color),
         sw !== undefined && `[strokeWidth]="${sw}"`,
-        o.label && `title="${escapeAttr(o.label)}"`,
+        o.label && angularAttr('title', o.label),
       ].filter(Boolean)
       return {
         platform,
@@ -176,8 +187,8 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
     case 'astro': {
       const attrs = [
         size !== undefined && `width={${size}} height={${size}}`,
-        color && `color=${JSON.stringify(color)}`,
-        o.label ? `role="img" aria-label=${JSON.stringify(o.label)}` : 'aria-hidden="true"',
+        color && `color=${jsxValue(color)}`,
+        o.label ? `role="img" aria-label=${jsxValue(o.label)}` : 'aria-hidden="true"',
       ].filter(Boolean)
       if (o.strokeWidth !== undefined && isStroked(icon)) notes.push(`Astro inlines the SVG file, so the stroke stays at ${set.defaultStrokeWidth}.`)
       return {
@@ -219,7 +230,7 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
         size !== undefined && `size: ${size}`,
         rgb && `color: Color(0xFF${rgb.map(c => c.toString(16).padStart(2, '0')).join('').toUpperCase()})`,
         sw !== undefined && `strokeWidth: ${sw}`,
-        `semanticLabel: ${jsString(o.label ?? humanLabel(icon))}`,
+        `semanticLabel: ${dartString(o.label ?? humanLabel(icon))}`,
       ].filter(Boolean)
       return {
         platform,
@@ -244,7 +255,7 @@ export function snippet(icon: Icon, platform: Platform, o: RenderOptions = {}): 
       const label = o.label ?? humanLabel(icon)
       const lines = [
         `painter = painterResource(IconsR.drawable.${set.prefix}_${snake(icon.name)}),`,
-        `contentDescription = ${JSON.stringify(label)},`,
+        `contentDescription = ${kotlinString(label)},`,
         `modifier = Modifier.size(${o.size ?? 24}.dp),`,
         tintLine,
       ].filter(Boolean)

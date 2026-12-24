@@ -119,6 +119,28 @@ test('get_icon writes each platform snippet', async () => {
   }
 })
 
+test('get_icon escapes labels for each platform', async () => {
+  const cases = [
+    ['react', 'Bell', 'title="Bell"'],
+    ['react', 'Say "hi"', 'title={"Say \\"hi\\""}'],
+    ['react-native', 'Say "hi"', 'title={"Say \\"hi\\""}'],
+    ['svelte', 'Say "hi"', 'title={"Say \\"hi\\""}'],
+    ['svelte', 'Use {name}', 'title={"Use {name}"}'],
+    ['astro', 'Say "hi"', 'aria-label={"Say \\"hi\\""}'],
+    ['vue', 'Say "hi"', 'title="Say &quot;hi&quot;"'],
+    ['angular', "it's `x`", 'title="it\'s &#96;x&#96;"'],
+    ['angular', 'Pay ${x}', 'title="Pay &#36;{x}"'],
+    ['angular', 'Use {{ x }}', '[title]="\'Use &#92;u007b&#92;u007b x }}\'"'],
+    ['swift', 'Say "hi"', 'label: "Say \\"hi\\""'],
+    ['flutter', "it's $amount", "semanticLabel: 'it\\'s \\$amount'"],
+    ['android', 'Pay $amount', 'contentDescription = "Pay \\$amount"'],
+  ]
+  for (const [platform, label, needle] of cases) {
+    const { data } = await call('get_icon', { name: 'bell-linear', platform, label })
+    assert.ok(data.code.includes(needle), `${platform}: ${data.code}`)
+  }
+})
+
 test('get_icon handles other sets and their naming rules', async () => {
   const px = await call('get_icon', { name: 'home', set: 'pixelarticons', platform: 'react' })
   assert.match(px.data.code, /import \{ Home \} from '@icons-d2\/react\/pixelarticons'/)
