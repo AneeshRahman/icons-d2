@@ -35,7 +35,7 @@ Requires Node 20 or later.
 | Tool | What it does |
 | --- | --- |
 | `list_icon_sets` | The four sets with their styles, icon counts, categories and licences. |
-| `search_icons` | Searches names, aliases and categories, best match first. Returns one row per shape with the icon name for each style. Filters: `set`, `style`, `category`, `limit`. |
+| `search_icons` | Searches names, aliases, categories and related words ("email" also finds `letter` and `inbox`), best match first. Returns one row per shape with the icon name for each style. Filters: `set`, `style`, `category`, `limit`. |
 | `get_icon` | One icon as SVG plus install and usage code for a platform, other styles of the same shape, and the licence credit. Options: `set`, `platform`, `size`, `color`, `strokeWidth`, `label`. |
 | `list_animations` | The micro-animations in [`@icons-d2/animated`](../animated) and how to play one. |
 

@@ -64,7 +64,7 @@ export function createServer(sets: IconSet[] = loadSets()): McpServer {
     {
       title: 'Search icons',
       description:
-        'Searches icons by name, alias and category, best match first. Use plain words ("bell", "arrow left", "trash"). ' +
+        'Searches icons by name, alias, category and related words ("email" also finds letter and inbox), best match first. Use plain words ("bell", "arrow left", "trash"). ' +
         'Returns one row per shape with the icon names of each style (Solar has 7: linear, line-duotone, line-dual, broken, outline, bold, bold-duotone). ' +
         'Pass an icon name to get_icon for its SVG and code.',
       inputSchema: z.object({
