@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const cli = fileURLToPath(new URL('../dist/cli.js', import.meta.url))
 let child
+let init
 let nextId = 1
 const pending = new Map()
 
@@ -43,7 +44,7 @@ before(async () => {
       else p.resolve(msg.result)
     }
   })
-  const init = await request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'smoke', version: '0' } })
+  init = await request('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'smoke', version: '0' } })
   assert.equal(init.serverInfo.name, 'icons-d2')
   child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`)
 })
@@ -54,6 +55,19 @@ test('lists the four tools', async () => {
   const { tools } = await request('tools/list')
   assert.deepEqual(tools.map(t => t.name).sort(), ['get_icon', 'list_animations', 'list_icon_sets', 'search_icons'])
   assert.ok(tools.find(t => t.name === 'get_icon').inputSchema.properties.platform.enum.includes('flutter'))
+})
+
+test('tells the agent to match stroke widths when mixing sets', async () => {
+  const { tools } = await request('tools/list')
+  for (const text of [init.instructions, tools.find(t => t.name === 'get_icon').description]) assert.match(text, /more than one set, pass the same strokeWidth/)
+})
+
+test('one strokeWidth gives Solar and Vadivam the same stroke', async () => {
+  for (const [name, set] of [['bell-linear', 'solar'], ['bell', 'vadivam']]) {
+    const { data } = await call('get_icon', { name, set, strokeWidth: 1.75 })
+    const widths = [...data.code.matchAll(/stroke-width="([\d.]+)"/g)].map(m => m[1])
+    assert.ok(widths.length > 0 && widths.every(w => w === '1.75'), `${set}: ${widths}`)
+  }
 })
 
 test('list_icon_sets reports every set', async () => {
